@@ -9,17 +9,15 @@ body {
   overflow-x: hidden;
 }
 
-/* Whole page holding all word sections */
 .page {
   display: flex;
   flex-direction: column;
-  gap: 180px;              /* big space between sections */
-  padding: 80px 0 120px;
+  gap: 60px;
+  padding: 60px 0 100px;
 }
 
-/* One big word section */
 .word-section {
-  min-height: 900px;       /* tall so large effects have room */
+  min-height: 600px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -29,51 +27,47 @@ body {
   box-sizing: border-box;
 }
 
-/* Optional faint separator look */
 .word-section::after {
   content: "";
   position: absolute;
-  left: 8%;
-  right: 8%;
+  left: 10%;
+  right: 10%;
   bottom: 0;
   height: 1px;
   background: linear-gradient(to right, transparent, #dddddd, transparent);
 }
 
-/* Inner area for the animation */
 .word-wrap {
   width: 100%;
-  max-width: 1800px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.word-canvas {
-  height: 400px;
+  max-width: 1400px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: visible;
 }
 
-.word-row {
+.word-canvas {
   display: flex;
   align-items: baseline;
   white-space: nowrap;
-  padding: 150px 130px 110px;
+  overflow: visible;
 }
 
-.word-row span {
+/* For THANOS style */
+.canvas-thanos {
+  padding: 0 210px 0 20px;
+}
+
+/* For GTA style */
+.canvas-gta span {
   display: inline-block;
   line-height: 1;
   text-align: center;
   position: relative;
 }
 
-.word-row span::before,
-.word-row span::after {
+.canvas-gta span::before,
+.canvas-gta span::after {
   content: attr(data-c);
   position: absolute;
   left: 50%;
@@ -88,13 +82,13 @@ body {
   font-weight: 400;
 }
 
-.word-row span::before {
+.canvas-gta span::before {
   font-family: var(--fb, inherit);
   font-size: var(--sb, .2em);
   text-shadow: var(--tb, none);
 }
 
-.word-row span::after {
+.canvas-gta span::after {
   font-family: var(--fa, inherit);
   font-size: var(--sa, .3em);
   text-shadow: var(--ta, none);
