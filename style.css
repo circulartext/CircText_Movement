@@ -12,7 +12,7 @@ body {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 80px;              /* PERFECT SPACING */
+  gap: 150px;              /* SPACING BETWEEN WORDS */
   padding: 40px 0;
 }
 
