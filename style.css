@@ -12,7 +12,7 @@ body {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 60px;
   padding: 0;
 }
 
