@@ -12,19 +12,20 @@ body {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: -10px 0 10px;
+  gap: 20px;              /* MAIN GAP - change this */
+  padding: 0;             /* remove padding */
 }
 
 .word-section {
-  min-height: 600px;
+  min-height: 400px;      /* make sections shorter */
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   position: relative;
-  padding: 40px 20px;
+  padding: 20px;          /* reduce padding */
   box-sizing: border-box;
+  margin: 0;              /* no margin */
 }
 
 .word-section::after {
@@ -53,12 +54,10 @@ body {
   overflow: visible;
 }
 
-/* For THANOS style */
 .canvas-thanos {
   padding: 0 210px 0 20px;
 }
 
-/* For GTA style */
 .canvas-gta span {
   display: inline-block;
   line-height: 1;
