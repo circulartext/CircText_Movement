@@ -2,17 +2,78 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Thanos</title>
+<title>Word Containers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Roboto+Slab:wght@900&family=Dosis:wght@800&family=Oswald:wght@700&family=Amatic+SC:wght@700&family=Yellowtail&display=swap" rel="stylesheet">
+
 <style>
-  html, body { height: 100%; margin: 0; background: #ffffff; }
-  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  #w { display: flex; align-items: baseline; white-space: nowrap; padding: 0 210px 0 20px; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  /* Main page that holds all containers */
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;                  /* space between containers */
+    padding: 40px 20px;
+    box-sizing: border-box;
+  }
+
+  /* Each word section */
+  .word-container {
+    min-height: 100vh;          /* each container fills the screen height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #e5e5e5; /* separator line */
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Inner area for the word */
+  .word-stage {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 0 210px 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
 </style>
 </head>
 <body>
-<div id="w"></div>
+
+<div class="page">
+
+  <!-- WORD CONTAINER 1 -->
+  <section class="word-container">
+    <div class="word-stage" id="w1"></div>
+  </section>
+
+  <!--
+    ADD MORE WORD CONTAINERS BELOW LIKE THIS:
+
+    <section class="word-container">
+      <div class="word-stage" id="w2"></div>
+    </section>
+
+    <section class="word-container">
+      <div class="word-stage" id="w3"></div>
+    </section>
+  -->
+
+</div>
 
 <script>
 // ---------- COLORS ----------
@@ -31,35 +92,37 @@ const SR = [
 ];
 
 // ---------- HELPERS ----------
-const r = v => Math.round(v * 2) / 2;                 // snap to half pixels
-const hz = (k, s) => {                                // seeded pseudo-random, -0.5 to 0.5
+const r = v => Math.round(v * 2) / 2;
+
+const hz = (k, s) => {
   const x = Math.sin(k * 12.9898 + s * 78.233) * 43758.5453;
   return x - Math.floor(x) - 0.5;
 };
 
-// 3D slab: stacked copies stepping 1px right and down
 const slab = (k, c) => l => {
   const n = Math.round(k * l), a = [];
   for (let i = 1; i <= n; i++) a.push(`${i}px ${i}px 0 ${c}`);
   return a.join(",");
 };
 
-// ---------- SIGNATURE SHADOW (the S) ----------
-// five colored streams of letter copies, each fanning in its own direction
+// ---------- SIGNATURE SHADOW ----------
 const streams = (w, t, full) => {
   if (!w) return "none";
   const o = [];
-  const ph = Math.floor(t * 6) * 0.6;                 // wave phase, moves in steps
-  const s  = full ? Math.floor(t * 11) : 0;           // reshuffle seed, about 11 times a second
-  const j  = full ? 2 : 0;                            // jitter amount at full power
+  const ph = Math.floor(t * 6) * 0.6;
+  const s  = full ? Math.floor(t * 11) : 0;
+  const j  = full ? 2 : 0;
   let n = 0;
+
   for (let k = 0; k < 5; k++) {
-    const a   = (-56 + k * 28) * Math.PI / 180;       // direction of this stream
-    const len = (112 + (k % 3) * 14) * w;             // length grows with w
-    const amp = 4 + (k % 2) * 3;                      // wave size
+    const a   = (-56 + k * 28) * Math.PI / 180;
+    const len = (112 + (k % 3) * 14) * w;
+    const amp = 4 + (k % 2) * 3;
     const pts = [], c3 = SR[k];
-    for (let d = 8; d <= len; d += 2.8) pts.push(d);  // tight spacing makes it thick
-    pts.reverse().forEach(d => {                      // tip first, root last (root on top)
+
+    for (let d = 8; d <= len; d += 2.8) pts.push(d);
+
+    pts.reverse().forEach(d => {
       const f  = d / len;
       const wv = amp * Math.sin(d * 0.12 + ph + k * 1.7);
       const x  = 14 + Math.cos(a) * d - Math.sin(a) * wv + hz(n, s) * j * f;
@@ -68,66 +131,101 @@ const streams = (w, t, full) => {
       o.push(`${r(x)}px ${r(y)}px 0 ${f < 0.3 ? c3[0] : f < 0.75 ? c3[1] : c3[2]}`);
     });
   }
+
   return o.join(",");
 };
 
-// ---------- LETTER RECIPES ----------
-// [char, font, size, spacing, skew, margin(cm), lift, color, shadow fn]
-const L = [
+/*
+  ---------- WORD BUILDER ----------
+  Use this function to create one animated word inside any container.
+*/
+function createAnimatedWord(containerId, letters) {
+  const w = document.getElementById(containerId);
+  if (!w) return;
+
+  const sp = letters.map(l => {
+    const s = document.createElement("span");
+    s.textContent = l[0];
+    s.style.cssText =
+      "display:inline-block;line-height:1;font-family:Arial,sans-serif;font-size:18px;color:#555";
+    w.appendChild(s);
+    return s;
+  });
+
+  function tick() {
+    const t = (performance.now() / 1000) % 12;
+
+    const g = t < 3 ? t / 3 : t < 10 ? 1 : (12 - t) / 2;
+    const ww = t < 3 ? 0 : t < 6.5 ? (t - 3) / 3.5 : t < 10 ? 1 : t < 11.5 ? (11.5 - t) / 1.5 : 0;
+    const wq = Math.round(ww * 8) / 8;
+    const full = t >= 6.5 && t < 10;
+
+    letters.forEach((c, i) => {
+      const d  = Math.min(i, letters.length - 1 - i);
+      const s  = Math.max(0, Math.min(1, (g * 5 - d) / 3));
+      const lv = Math.round(s * 4) / 4;
+      const on = s >= 0.5;
+      const e  = sp[i].style;
+      const f  = Math.floor(t * 10) + i;
+      const jit = full ? (f % 2 ? 1 : -1) : 0;
+
+      e.fontFamily    = on ? `'${c[1]}',cursive,sans-serif` : "Arial,sans-serif";
+      e.color         = on ? c[7] : "#555";
+      e.fontSize      = Math.round(18 + (c[2] - 18) * lv) + "px";
+      e.letterSpacing = Math.round(c[3] * lv) + "px";
+      e.marginLeft    = (c[5] * lv).toFixed(3) + "cm";
+      e.transform     = `translateY(${Math.round(c[6] * lv) + jit}px) skewX(${Math.round(c[4] * lv / 5) * 5}deg)`;
+      e.webkitTextStroke = on ? (1.5 * lv).toFixed(1) + "px " + (c[7] === P ? P0 : G0) : "0";
+
+      if (!on) {
+        e.textShadow = "none";
+        return;
+      }
+
+      e.textShadow = c[8] ? c[8](lv) : streams(wq, t, full);
+    });
+  }
+
+  setInterval(tick, 60);
+  tick();
+}
+
+// ---------- WORD 1 DATA: THANOS ----------
+const THANOS = [
   ["T", "Fjalla One",  38, -1,  -5,  0,     -3, P, slab(4, P0)],
   ["H", "Roboto Slab", 36,  0,   5, -0.05,   5, G, slab(4, G0)],
   ["A", "Dosis",       40,  0, -10, -0.05,  -6, P, slab(3, P0)],
   ["N", "Oswald",      36, -1,  10, -0.05,   4, G, slab(4, G0)],
   ["O", "Amatic SC",   44,  0,  -5, -0.06,   8, P, slab(3, P0)],
-  ["S", "Yellowtail",  46,  0, -15, -0.03,  -2, G, null]      // null = signature shadow
+  ["S", "Yellowtail",  46,  0, -15, -0.03,  -2, G, null]
 ];
 
-// ---------- BUILD THE SPANS (start as plain text) ----------
-const w = document.getElementById("w");
-const sp = L.map(l => {
-  const s = document.createElement("span");
-  s.textContent = l[0];
-  s.style.cssText = "display:inline-block;line-height:1;font-family:Arial,sans-serif;font-size:18px;color:#555";
-  w.appendChild(s);
-  return s;
-});
+// ---------- START WORD 1 ----------
+createAnimatedWord("w1", THANOS);
 
-// ---------- THE 12 SECOND LOOP ----------
-function tick() {
-  const t = (performance.now() / 1000) % 12;
+/*
+  ---------- HOW TO ADD MORE WORDS ----------
 
-  // g: global power. climbs 0-3s, holds, steps back down 10-12s
-  const g = t < 3 ? t / 3 : t < 10 ? 1 : (12 - t) / 2;
+  1. Add another HTML container:
 
-  // ww: how grown the signature shadow is (grows 3-6.5s, full until 10s, shrinks 10-11.5s)
-  const ww = t < 3 ? 0 : t < 6.5 ? (t - 3) / 3.5 : t < 10 ? 1 : t < 11.5 ? (11.5 - t) / 1.5 : 0;
-  const wq = Math.round(ww * 8) / 8;                  // 8 small steps
-  const full = t >= 6.5 && t < 10;                    // full power window
+     <section class="word-container">
+       <div class="word-stage" id="w2"></div>
+     </section>
 
-  L.forEach((c, i) => {
-    // ripple inward from both ends (T and S first, A and N last)
-    const d  = Math.min(i, 5 - i);
-    const s  = Math.max(0, Math.min(1, (g * 5 - d) / 3));
-    const lv = Math.round(s * 4) / 4;                 // 4 steps per letter
-    const on = s >= 0.5;                              // font swaps once, at its own moment
-    const e  = sp[i].style;
-    const f  = Math.floor(t * 10) + i;
-    const jit = full ? (f % 2 ? 1 : -1) : 0;          // shiver at full power
+  2. Make another word array like this:
 
-    e.fontFamily    = on ? `'${c[1]}',cursive,sans-serif` : "Arial,sans-serif";
-    e.color         = on ? c[7] : "#555";
-    e.fontSize      = Math.round(18 + (c[2] - 18) * lv) + "px";
-    e.letterSpacing = Math.round(c[3] * lv) + "px";
-    e.marginLeft    = (c[5] * lv).toFixed(3) + "cm";
-    e.transform     = `translateY(${Math.round(c[6] * lv) + jit}px) skewX(${Math.round(c[4] * lv / 5) * 5}deg)`;
-    e.webkitTextStroke = on ? (1.5 * lv).toFixed(1) + "px " + (c[7] === P ? P0 : G0) : "0";
+     const LOKI = [
+       ["L", "Fjalla One",  38, -1,  -5,  0,     -3, P, slab(4, P0)],
+       ["O", "Roboto Slab", 36,  0,   5, -0.05,   5, G, slab(4, G0)],
+       ["K", "Dosis",       40,  0, -10, -0.05,  -6, P, slab(3, P0)],
+       ["I", "Oswald",      36, -1,  10, -0.05,   4, G, null]
+     ];
 
-    if (!on) { e.textShadow = "none"; return; }
-    e.textShadow = c[8] ? c[8](lv) : streams(wq, t, full);
-  });
-}
-setInterval(tick, 60);
-tick();
+  3. Start it like this:
+
+     createAnimatedWord("w2", LOKI);
+*/
 </script>
+
 </body>
 </html>
