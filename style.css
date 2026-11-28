@@ -12,30 +12,24 @@ body {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 20px;              /* MAIN GAP - change this */
-  padding: 0;             /* remove padding */
+  gap: 10px;
+  padding: 0;
 }
 
 .word-section {
-  min-height: 400px;      /* make sections shorter */
+  min-height: auto;        /* remove the height forcing */
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
-  padding: 20px;          /* reduce padding */
+  padding: 10px 20px;
   box-sizing: border-box;
-  margin: 0;              /* no margin */
+  margin: 0;
 }
 
 .word-section::after {
-  content: "";
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 0;
-  height: 1px;
-  background: linear-gradient(to right, transparent, #dddddd, transparent);
+  display: none;           /* hide the separator line */
 }
 
 .word-wrap {
