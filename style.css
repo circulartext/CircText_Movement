@@ -12,24 +12,24 @@ body {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 60px;
-  padding: 0;
+  gap: 80px;              /* PERFECT SPACING */
+  padding: 40px 0;
 }
 
 .word-section {
-  min-height: auto;        /* remove the height forcing */
+  min-height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: visible;
   position: relative;
-  padding: 10px 20px;
+  padding: 20px;
   box-sizing: border-box;
   margin: 0;
 }
 
 .word-section::after {
-  display: none;           /* hide the separator line */
+  display: none;
 }
 
 .word-wrap {
