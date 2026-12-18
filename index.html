@@ -2,43 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Word Animations</title>
+<title>Circ Text Dictionary</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Roboto+Slab:wght@900&family=Dosis:wght@800&family=Oswald:wght@700&family=Amatic+SC:wght@700&family=Yellowtail&family=Limelight&family=Permanent+Marker&family=Racing+Sans+One&family=Righteous&family=Abril+Fatface&family=Rubik+Mono+One&family=Monoton&family=Faster+One&family=Press+Start+2P&family=Orbitron:wght@700&family=Audiowide&family=Rock+Salt&family=Bungee+Shade&family=Syncopate:wght@700&family=Poiret+One&family=Bowlby+One&family=Anton&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="page">
-
-  <!-- WORD SECTION 1: THANOS -->
-  <section class="word-section">
-    <div class="word-wrap">
-      <div class="word-canvas" id="canvas1"></div>
-    </div>
-  </section>
-
-  <!-- WORD SECTION 2: GRAND THEFT AUTO VI -->
-  <section class="word-section">
-    <div class="word-wrap">
-      <div class="word-canvas" id="canvas2"></div>
-    </div>
-  </section>
-
-  <!--
-    ADD WORD SECTION 3:
-
-    <section class="word-section">
-      <div class="word-wrap">
-        <div class="word-canvas" id="canvas3"></div>
-      </div>
-    </section>
-  -->
-
+<div class="page" id="word-container">
+  <!-- Words inject here automatically -->
 </div>
 
-<script src="script.js"></script>
+<!-- LOAD ANIMATIONS FIRST -->
+<script src="js/animations.js"></script>
+
+<!-- LOAD INDIVIDUAL WORDS -->
+<script src="js/words/thanos.js"></script>
+<script src="js/words/gta.js"></script>
+<!-- Just add more here: -->
+<!-- <script src="js/words/word3.js"></script> -->
+
+<!-- MAIN CONTROLLER -->
+<script src="js/main.js"></script>
+
 </body>
 </html>
