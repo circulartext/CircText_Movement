@@ -13,10 +13,10 @@ body {
 
 .page {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  padding: 40px 20px;
-  max-width: 1400px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 60px;
+  padding: 80px 40px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -25,25 +25,24 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 250px;
 }
 
 /* GREEN NUMBER BOX (top left corner) */
 .word-section::before {
   content: attr(data-number);
   position: absolute;
-  top: -15px;
-  left: -15px;
+  top: -25px;
+  left: 0;
   
   background: #22c55e;
   color: white;
-  width: 35px;
-  height: 35px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 18px;
   border-radius: 2px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   z-index: 10;
@@ -52,14 +51,19 @@ body {
 .word-wrap {
   text-align: center;
   display: inline-block;
-  width: 100%;
   
+  /* GREEN BORDER - adapts to content */
   border: 3px solid #22c55e;
-  padding: 30px 20px;
+  padding: 20px 30px;
   border-radius: 2px;
   background: #ffffff;
   box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
   transition: box-shadow 0.3s ease;
+  
+  /* Allows box to grow with content */
+  width: auto;
+  min-width: 150px;
+  max-width: 90vw;
 }
 
 .word-wrap:hover {
@@ -71,7 +75,7 @@ body {
   font-size: 18px;
   line-height: 1.4;
   letter-spacing: 0.1em;
-  min-height: 60px;
+  white-space: nowrap;
 }
 
 /* ============================================================
@@ -79,32 +83,39 @@ body {
    ============================================================ */
 @media (max-width: 1024px) {
   .page {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 50px;
+    padding: 60px 30px;
+  }
+
+  .word-section::before {
+    top: -20px;
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .word-wrap {
+    padding: 15px 20px;
   }
 }
 
 @media (max-width: 768px) {
   .page {
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 30px 15px;
-  }
-
-  .word-section {
-    min-height: 200px;
+    gap: 40px;
+    padding: 40px 20px;
   }
 
   .word-section::before {
-    top: -12px;
-    left: -12px;
+    top: -18px;
     width: 32px;
     height: 32px;
     font-size: 14px;
   }
 
   .word-wrap {
-    padding: 25px 15px;
+    padding: 15px 20px;
     border-width: 2px;
   }
 
@@ -116,24 +127,19 @@ body {
 @media (max-width: 480px) {
   .page {
     grid-template-columns: 1fr;
-    gap: 15px;
-    padding: 20px 10px;
-  }
-
-  .word-section {
-    min-height: 180px;
+    gap: 30px;
+    padding: 30px 15px;
   }
 
   .word-section::before {
-    top: -10px;
-    left: -10px;
+    top: -15px;
     width: 28px;
     height: 28px;
     font-size: 12px;
   }
 
   .word-wrap {
-    padding: 20px 10px;
+    padding: 12px 15px;
     border-width: 2px;
   }
 
