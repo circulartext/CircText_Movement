@@ -38,7 +38,11 @@ const ARMS_hulk = [[0, -1], [3, 1]];       // [letter index, side]: H reaches le
 const ARM_hulk = 50;                       // length of each arm segment
 const HITS_hulk = [5.25, 7.55];            // moments the fists land
 
-const stage_hulk = document.getElementById("stage"), w_hulk = document.getElementById("w");
+const stage_hulk = document.getElementById("canvas-hulk");
+const w_hulk = document.createElement("div");
+w_hulk.id = "w";
+stage_hulk.appendChild(w_hulk);
+
 const ruler_hulk = document.createElement("span"); ruler_hulk.className = "ruler"; w_hulk.appendChild(ruler_hulk);
 const sp_hulk = L_hulk.map((l, i) => {
   const s = document.createElement("span");
@@ -49,6 +53,33 @@ const sp_hulk = L_hulk.map((l, i) => {
   return s;
 });
 const host_hulk = document.createElement("span"); host_hulk.className = "host"; w_hulk.appendChild(host_hulk);
+
+// Add CSS styles for HULK
+const style_hulk = document.createElement("style");
+style_hulk.textContent = `
+  #canvas-hulk { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #w { position: relative; z-index: 1; display: flex; align-items: baseline; white-space: nowrap; margin-top: 10px; }
+  #w span { display: inline-block; line-height: 1; }
+  #w .ruler { width: 0; height: 0; }
+  #w .arm { position: relative; }
+  #w .arm::before, #w .arm::after {
+    content: attr(data-c); position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1; letter-spacing: 0; color: transparent; -webkit-text-stroke: 0;
+    pointer-events: none; user-select: none;
+  }
+  #w .arm::before { font-size: 1.22em; text-shadow: var(--a1, none); }
+  #w .arm::after  { font-size: 1.55em; text-shadow: var(--a2, none); }
+  #w .host { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  #w .host::after, #w .host::before {
+    content: "\2022"; position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+    line-height: 1; letter-spacing: 0; color: transparent; -webkit-text-stroke: 0;
+    pointer-events: none; user-select: none; font-family: Arial, sans-serif;
+  }
+  #w .host::after  { font-size: 14px; text-shadow: var(--sh, none); }
+  #w .host::before { font-size: 26px; text-shadow: var(--sh2, none); }
+`;
+document.head.appendChild(style_hulk);
 
 // fixed jagged crack paths (offsets from the impact point)
 const CRACKS_hulk = [];
@@ -71,7 +102,7 @@ function ik_hulk(S, F, L1, side) {
   const a = d / 2, h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
   const mx = S.x + dx / 2, my = S.y + dy / 2, nx = -dy / d, ny = dx / d;
   const c1 = { x: mx + nx * h, y: my + ny * h }, c2 = { x: mx - nx * h, y: my - ny * h };
-  const sc = c => side * c.x * 0.6 - c.y;          // bend the elbow up and outward
+  const sc = c => side * c.x * 0.6 - c.y;
   return { E: sc(c1) >= sc(c2) ? c1 : c2, F };
 }
 // p = 1: fist raised overhead,  p = 0: fist on the ground
@@ -100,10 +131,9 @@ const fmt_hulk = a => a.map(p => `${rr_hulk(p[0])}px ${rr_hulk(p[1])}px 0 ${p[2]
 // ---------- ONE FRAME ----------
 function tick_hulk() {
   const t = (performance.now() / 1000) % 12;
-  const g  = t < 3 ? t / 3 : t < 10.5 ? 1 : (12 - t) / 1.5;                       // letter power
-  const lf = t < 3 ? 0 : t < 4 ? ease_hulk(t - 3) : t < 9.6 ? 1 : t < 10.4 ? 1 - ease_hulk((t - 9.6) / 0.8) : 0;  // arm length
+  const g  = t < 3 ? t / 3 : t < 10.5 ? 1 : (12 - t) / 1.5;
+  const lf = t < 3 ? 0 : t < 4 ? ease_hulk(t - 3) : t < 9.6 ? 1 : t < 10.4 ? 1 - ease_hulk((t - 9.6) / 0.8) : 0;
 
-  // arm pose over time: 1 = raised, 0 = fist on the ground
   let p = 1;
   if (t < 4.9) p = 1;
   else if (t < 5.25) p = 1 - Math.pow((t - 4.9) / 0.35, 2);
@@ -113,14 +143,12 @@ function tick_hulk() {
   else if (t < 7.55) p = 1 - Math.pow((t - 7.25) / 0.3, 2);
   else p = 0;
 
-  // ground shake
   let amp = 0;
   HITS_hulk.forEach(ti => { if (t >= ti) amp += 7 * Math.exp(-(t - ti) * 1.5); });
   if ((t >= 4 && t < 4.9) || (t >= 5.8 && t < 7.25)) amp += 1.2;
   const rage = (t >= 3.5 && t < 5.25) || (t >= 5.8 && t < 7.55) ? 1 : 0;
   const base = ruler_hulk.offsetTop, groundY = base + 14;
 
-  // letters
   const lvs = [], tys = [];
   L_hulk.forEach((c, i) => {
     const d = Math.min(i, 3 - i);
@@ -142,21 +170,20 @@ function tick_hulk() {
     el.textShadow = on ? c[9](lv, rage * lv) : "none";
   });
 
-  // ----- the arms: stacked copies of H and K -----
   const imps = [];
   ARMS_hulk.forEach(([i, side]) => {
     const el = sp_hulk[i];
     const fs = Math.round(18 + (L_hulk[i][2] - 18) * lvs[i]);
     const cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
     const groundRel = groundY - cy;
-    const fd = pose_hulk(side, 1, 0, fs, groundRel).F;          // where the fist lands
+    const fd = pose_hulk(side, 1, 0, fs, groundRel).F;
     imps.push({ x: cx + fd.x, side, i });
     if (lvs[i] < 0.75 || lf < 0.05) { el.style.setProperty("--a1", "none"); el.style.setProperty("--a2", "none"); return; }
     const { E, F } = pose_hulk(side, lf, p, fs, groundRel);
     const S = { x: 0, y: 0 };
-    const upper = strand_hulk(S, E, q => q < 0.5 ? "#2a7d1e" : GR_hulk, null, 3);      // upper arm: normal size (the letter's own shadow list)
-    const fore  = strand_hulk(E, F, q => "#4cbd35", "#5fd044", 3);               // forearm: 22% bigger (::before)
-    const fist = [], fo = [];                                                // fist: 55% bigger (::after)
+    const upper = strand_hulk(S, E, q => q < 0.5 ? "#2a7d1e" : GR_hulk, null, 3);
+    const fore  = strand_hulk(E, F, q => "#4cbd35", "#5fd044", 3);
+    const fist = [], fo = [];
     [[0, 0], [-2, 2], [2, 2], [0, 4]].forEach((o, k) => fist.push(SH_hulk(F.x + o[0], F.y + o[1], k === 0 ? "#7ee05d" : "#4cbd35")));
     [[3, 0], [-3, 0], [0, 3], [0, -3], [4, 4], [-4, 4]].forEach(o => fo.push(SH_hulk(F.x + o[0], F.y + 2 + o[1], OUT_hulk)));
     const slab = L_hulk[i][9](lvs[i], rage * lvs[i]);
@@ -165,10 +192,9 @@ function tick_hulk() {
     el.style.setProperty("--a2", fist.concat(fo).join(","));
   });
 
-  // ----- finishing touches: dots -----
   const big = [], small = [];
   const x0 = sp_hulk[0].offsetLeft - 90, x1 = sp_hulk[3].offsetLeft + sp_hulk[3].offsetWidth + 90;
-  if (lvs[0] >= 0.5) for (let x = x0; x <= x1; x += 9) small.push([x, groundY + 3 + (Math.floor(x / 9) % 2) * 5, "#e3e3e3"]);   // ground strip
+  if (lvs[0] >= 0.5) for (let x = x0; x <= x1; x += 9) small.push([x, groundY + 3 + (Math.floor(x / 9) % 2) * 5, "#e3e3e3"]);
   if (lvs[0] >= 0.75 && lvs[3] >= 0.75) {
     const fade = t < 9.6 ? 1 : t < 10.4 ? 1 - (t - 9.6) / 0.8 : 0;
     HITS_hulk.forEach((ti, hi) => {
@@ -176,7 +202,6 @@ function tick_hulk() {
       const ts = t - ti;
       imps.forEach((im, ii) => {
         const ix = im.x;
-        // cracks: grow with each smash
         const lenMax = (hi === 0 ? 0.55 : 1) * 150 * ease_hulk(clamp_hulk(ts / 0.4, 0, 1)) * fade;
         const lenOld = hi === 1 ? 0.55 * 150 * fade : 0;
         const cl = Math.max(lenMax, lenOld);
@@ -184,13 +209,11 @@ function tick_hulk() {
           if (j * 5 > cl) return;
           small.push([ix + px, groundY + 4 + py, j % 7 === 3 ? "#6b5a40" : "#2b2b2b"]);
         }));
-        // shockwave ring along the ground
         const tr = ts / 0.8;
         if (tr < 1) for (let k = 0; k < 26; k++) {
           const a = k / 26 * Math.PI * 2;
           small.push([ix + Math.cos(a) * 140 * tr, groundY + 4 + Math.sin(a) * 140 * tr * 0.16, `rgba(120,100,70,${(0.55 * (1 - tr)).toFixed(2)})`]);
         }
-        // flying rocks
         for (let k = 0; k < 14; k++) {
           const a = (0.2 + 0.6 * (hz_hulk(k + ii * 5, hi + 1) + 0.5)) * Math.PI;
           const dir = hz_hulk(k + ii * 3, hi + 7) > 0 ? 1 : -1;
@@ -201,7 +224,6 @@ function tick_hulk() {
           if (py > ground) py = ground;
           if (ts < 4) small.push([ix + dxp, py, k % 3 === 0 ? "#4a4a4a" : k % 3 === 1 ? "#8a7a5a" : "#6b6b6b"]);
         }
-        // dust puffs (big translucent dots)
         const te = clamp_hulk(ts / 1.6, 0, 1);
         if (te < 1) for (let k = 0; k < 10; k++) {
           const dir = k < 5 ? -1 : 1;
@@ -209,7 +231,6 @@ function tick_hulk() {
         }
       });
     });
-    // knuckle lines and veins on the arms
     if (lf > 0.9) ARMS_hulk.forEach(([i, side]) => {
       const el = sp_hulk[i];
       const fs = Math.round(18 + (L_hulk[i][2] - 18) * lvs[i]);
@@ -219,6 +240,11 @@ function tick_hulk() {
       for (let q = 0.25; q <= 0.8; q += 0.11) small.push([cx + E.x + (F.x - E.x) * q + 3 * side, cy + E.y + (F.y - E.y) * q - 4, "#1f6b16"]);
     });
   }
+  host_hulk.style.setProperty("--sh2", big.length ? fmt_hulk(big) : "none");
+  host_hulk.style.setProperty("--sh",  small.length ? fmt_hulk(small) : "none");
+}
+setInterval(tick_hulk, 40);
+tick_hulk();
   host_hulk.style.setProperty("--sh2", big.length ? fmt_hulk(big) : "none");
   host_hulk.style.setProperty("--sh",  small.length ? fmt_hulk(small) : "none");
 }
