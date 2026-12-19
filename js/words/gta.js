@@ -1,10 +1,10 @@
 // ==================== GTA STANDALONE ====================
 const PINK = "#ff2d95", ORG = "#ff8a00", DPUR = "#2b0a4a", CYAN = "#2de2e6", RED = "#ff1f3d", BLUE = "#2b6dff";
 const K = 1.1;
-const round = v => Math.round(v * 2) / 2;
+const rr = v => Math.round(v * 2) / 2;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = u => u * u * (3 - 2 * u);
-const SH = (x, y, c) => `${round(x)}px ${round(y)}px 0 ${c}`;
+const SH = (x, y, c) => `${rr(x)}px ${rr(y)}px 0 ${c}`;
 const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 const mix = (a, b, f) => {
   const A = hx(a), B = hx(b);
