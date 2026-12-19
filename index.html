@@ -8,36 +8,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Roboto+Slab:wght@900&family=Dosis:wght@800&family=Oswald:wght@700&family=Amatic+SC:wght@700&family=Yellowtail&family=Limelight&family=Permanent+Marker&family=Racing+Sans+One&family=Righteous&family=Abril+Fatface&family=Rubik+Mono+One&family=Monoton&family=Faster+One&family=Press+Start+2P&family=Orbitron:wght@700&family=Audiowide&family=Rock+Salt&family=Bungee+Shade&family=Syncopate:wght@700&family=Poiret+One&family=Bowlby+One&family=Anton&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+
+<style>
+  /* Word-specific styling goes here if needed */
+  #canvas-thanos span, #canvas-gta span {
+    color: #333;
+  }
+</style>
 </head>
 <body>
 
 <div class="page">
-  <!-- THANOS WORD -->
-  <section class="word-section">
+  
+  <!-- WORD 1 -->
+  <section class="word-section" data-number="1">
     <div class="word-wrap">
       <div class="word-canvas" id="canvas-thanos"></div>
     </div>
   </section>
 
-  <!-- GTA WORD -->
-  <section class="word-section">
+  <!-- WORD 2 -->
+  <section class="word-section" data-number="2">
     <div class="word-wrap">
       <div class="word-canvas" id="canvas-gta"></div>
     </div>
   </section>
 
-  <!-- WORD 3 (uncomment when ready) -->
-  <!-- <section class="word-section">
-    <div class="word-wrap">
-      <div class="word-canvas" id="canvas-word3"></div>
-    </div>
-  </section> -->
 </div>
 
-<!-- LOAD WORD SCRIPTS (each is completely self-contained) -->
 <script src="js/words/thanos.js"></script>
 <script src="js/words/gta.js"></script>
-<!-- <script src="js/words/word3.js"></script> -->
 
 </body>
 </html>
