@@ -11,21 +11,33 @@
 </head>
 <body>
 
-<div class="page" id="word-container">
-  <!-- Words inject here automatically -->
+<div class="page">
+  <!-- THANOS WORD -->
+  <section class="word-section">
+    <div class="word-wrap">
+      <div class="word-canvas" id="canvas-thanos"></div>
+    </div>
+  </section>
+
+  <!-- GTA WORD -->
+  <section class="word-section">
+    <div class="word-wrap">
+      <div class="word-canvas" id="canvas-gta"></div>
+    </div>
+  </section>
+
+  <!-- WORD 3 (uncomment when ready) -->
+  <!-- <section class="word-section">
+    <div class="word-wrap">
+      <div class="word-canvas" id="canvas-word3"></div>
+    </div>
+  </section> -->
 </div>
 
-<!-- LOAD ANIMATIONS FIRST -->
-<script src="js/animations.js"></script>
-
-<!-- LOAD INDIVIDUAL WORDS -->
+<!-- LOAD WORD SCRIPTS (each is completely self-contained) -->
 <script src="js/words/thanos.js"></script>
 <script src="js/words/gta.js"></script>
-<!-- Just add more here: -->
 <!-- <script src="js/words/word3.js"></script> -->
-
-<!-- MAIN CONTROLLER -->
-<script src="js/main.js"></script>
 
 </body>
 </html>
