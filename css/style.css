@@ -216,3 +216,50 @@ body { background: #161616; }
 }
 
 .word-tag span { display: block; }
+
+/* Gengar2 - stage and row */
+#stage {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+#row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+}
+
+#row span {
+  display: inline-block;
+  line-height: 1;
+  text-align: center;
+  position: relative;
+  will-change: transform, text-shadow, font-variation-settings;
+}
+
+#row span::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--sc, 0.36));
+  font-family: var(--af, 'Climate Crisis'), Arial, sans-serif;
+  font-variation-settings: 'YEAR' var(--yr, 2010);
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: var(--ta, none);
+}
