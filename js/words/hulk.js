@@ -39,6 +39,13 @@ const ARM_hulk = 50;                       // length of each arm segment
 const HITS_hulk = [5.25, 7.55];            // moments the fists land
 
 const stage_hulk = document.getElementById("canvas-hulk");
+stage_hulk.style.height = "300px";
+stage_hulk.style.position = "relative";
+stage_hulk.style.display = "flex";
+stage_hulk.style.alignItems = "center";
+stage_hulk.style.justifyContent = "center";
+stage_hulk.style.overflow = "hidden";
+
 const w_hulk = document.createElement("div");
 w_hulk.id = "w";
 stage_hulk.appendChild(w_hulk);
@@ -53,33 +60,6 @@ const sp_hulk = L_hulk.map((l, i) => {
   return s;
 });
 const host_hulk = document.createElement("span"); host_hulk.className = "host"; w_hulk.appendChild(host_hulk);
-
-// Add CSS styles for HULK
-const style_hulk = document.createElement("style");
-style_hulk.textContent = `
-  #canvas-hulk { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  #w { position: relative; z-index: 1; display: flex; align-items: baseline; white-space: nowrap; margin-top: 10px; }
-  #w span { display: inline-block; line-height: 1; }
-  #w .ruler { width: 0; height: 0; }
-  #w .arm { position: relative; }
-  #w .arm::before, #w .arm::after {
-    content: attr(data-c); position: absolute; left: 50%; top: 50%;
-    transform: translate(-50%, -50%);
-    line-height: 1; letter-spacing: 0; color: transparent; -webkit-text-stroke: 0;
-    pointer-events: none; user-select: none;
-  }
-  #w .arm::before { font-size: 1.22em; text-shadow: var(--a1, none); }
-  #w .arm::after  { font-size: 1.55em; text-shadow: var(--a2, none); }
-  #w .host { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-  #w .host::after, #w .host::before {
-    content: "\2022"; position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
-    line-height: 1; letter-spacing: 0; color: transparent; -webkit-text-stroke: 0;
-    pointer-events: none; user-select: none; font-family: Arial, sans-serif;
-  }
-  #w .host::after  { font-size: 14px; text-shadow: var(--sh, none); }
-  #w .host::before { font-size: 26px; text-shadow: var(--sh2, none); }
-`;
-document.head.appendChild(style_hulk);
 
 // fixed jagged crack paths (offsets from the impact point)
 const CRACKS_hulk = [];
@@ -240,11 +220,6 @@ function tick_hulk() {
       for (let q = 0.25; q <= 0.8; q += 0.11) small.push([cx + E.x + (F.x - E.x) * q + 3 * side, cy + E.y + (F.y - E.y) * q - 4, "#1f6b16"]);
     });
   }
-  host_hulk.style.setProperty("--sh2", big.length ? fmt_hulk(big) : "none");
-  host_hulk.style.setProperty("--sh",  small.length ? fmt_hulk(small) : "none");
-}
-setInterval(tick_hulk, 40);
-tick_hulk();
   host_hulk.style.setProperty("--sh2", big.length ? fmt_hulk(big) : "none");
   host_hulk.style.setProperty("--sh",  small.length ? fmt_hulk(small) : "none");
 }
