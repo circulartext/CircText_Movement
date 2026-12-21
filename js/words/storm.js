@@ -17,11 +17,11 @@ const slab_storm = (k, c) => l => { const n = Math.round(k * l), a = []; for (le
 const NV_storm = "#0a1a4a";
 
 const L_storm = [
-  ["S", "Bangers",       62, "#1f4fd8", slab_storm(3, "#8fc4ff")],
-  ["T", "Black Ops One", 54, "#00a8e8", slab_storm(3, "#0a5a8a")],
-  ["O", "Luckiest Guy",  58, "#6b7c93", slab_storm(3, "#c3cddb")],
-  ["R", "Anton",         64, "#1f4fd8", slab_storm(3, "#8fc4ff")],
-  ["M", "Bowlby One",    52, "#00a8e8", slab_storm(3, "#0a5a8a")]
+  ["S", "UnifrakturMaguntia", 62, "#1f4fd8", slab_storm(3, "#8fc4ff")],
+  ["T", "New Rocker",         54, "#00a8e8", slab_storm(3, "#0a5a8a")],
+  ["O", "Grenze Gotisch",     58, "#6b7c93", slab_storm(3, "#c3cddb")],
+  ["R", "Pirata One",         64, "#1f4fd8", slab_storm(3, "#8fc4ff")],
+  ["M", "Metal Mania",        52, "#00a8e8", slab_storm(3, "#0a5a8a")]
 ];
 
 const STRIKES_storm = [{ t: 8.0, tg: 4 }, { t: 9.1, tg: 2 }, { t: 10.3, tg: 3 }, { t: 11.2, tg: 1 }];
