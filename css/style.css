@@ -149,6 +149,7 @@ body .page {
 ::-webkit-scrollbar-track { background: #f0f0f0; }
 ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: #16a34a; }
+
 /* Page look only. Load after style.css */
 
 /* Matte black backdrop */
@@ -164,7 +165,9 @@ body { background: #161616; }
 }
 
 .site-header h1 {
-  font-family: 'Syncopate', sans-serif;
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
   font-size: clamp(20px, 4.5vw, 52px);
   letter-spacing: 0.08em;
   color: #f2f2f2;
