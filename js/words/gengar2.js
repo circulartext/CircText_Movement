@@ -153,6 +153,6 @@ function gengar2_geng2(root) {
   };
 }
 
-const tick_geng2 = gengar2_geng2(document.querySelector(".gengar2"));
+const tick_geng2 = gengar2_geng2(document.querySelector("#stage"));
 tick_geng2();
 setInterval(tick_geng2, 40);
