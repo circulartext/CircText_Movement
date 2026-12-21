@@ -194,25 +194,25 @@ body { background: #161616; }
 
 ::-webkit-scrollbar-track { background: #161616; }
 
-/* Info tag, top right of each box */
+/* Small info tag inside the top right corner of each box */
 .word-tag {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 6px;
+  right: 6px;
   z-index: 5;
-  padding: 7px 10px;
+  padding: 4px 6px;
   text-align: right;
-  font: 11px/1.5 Arial, sans-serif;
-  color: #cfcfcf;
-  background: #1f1f1f;
-  border-right: 3px solid #22c55e;
+  font: 9px/1.35 Arial, sans-serif;
+  color: #666;
+  background: #fff;
+  border: 1px solid #22c55e;
   border-radius: 2px;
 }
 
 .word-tag strong {
   display: block;
-  font-size: 13px;
-  color: #fff;
+  font-size: 10px;
+  color: #222;
 }
 
 .word-tag span { display: block; }
